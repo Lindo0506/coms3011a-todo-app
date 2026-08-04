@@ -13,7 +13,7 @@ export default function TaskList({
   onChanged: () => void;
 }) {
   if (tasks.length === 0) {
-    return <p className="empty-state">No tasks yet — add one above.</p>;
+    return <p className="empty-state" style={{ color: 'red' }}>WARNING!!!!No tasks yet.Type something in the box above to get started..</p>;
   }
 
   return (
