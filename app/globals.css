@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f7f7f8;
+  color: #1a1a1a;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+form.task-form {
+  display: grid;
+  gap: 0.5rem;
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #e2e2e4;
+  margin-bottom: 1.5rem;
+}
+
+form.task-form input,
+form.task-form textarea {
+  padding: 0.5rem;
+  border: 1px solid #d0d0d3;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+form.task-form button {
+  justify-self: start;
+  padding: 0.5rem 1rem;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.sort-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.sort-controls button {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #d0d0d3;
+  background: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.sort-controls button.active {
+  background: #1a1a1a;
+  color: white;
+  border-color: #1a1a1a;
+}
+
+.task-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background: white;
+  border: 1px solid #e2e2e4;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.task-row.overdue {
+  border-left: 4px solid #c0392b;
+}
+
+.task-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.task-title {
+  font-weight: 600;
+}
+
+.task-meta {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.overdue-badge {
+  color: #c0392b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: 0.5rem;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.task-actions select {
+  padding: 0.3rem;
+  border-radius: 4px;
+  border: 1px solid #d0d0d3;
+}
+
+.task-actions button {
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid #d0d0d3;
+  background: #f2f2f3;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.empty-state {
+  color: #888;
+  font-style: italic;
+  padding: 1rem 0;
+}
