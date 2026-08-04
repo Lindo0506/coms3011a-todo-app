@@ -43,6 +43,7 @@ export default function TaskForm({ onCreated }: { onCreated: () => void }) {
         placeholder="Title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
+        maxLength={100}
         required
       />
       <textarea
