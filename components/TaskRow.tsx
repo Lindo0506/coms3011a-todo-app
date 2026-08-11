@@ -1,8 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import type { TaskStatus, TaskWithOverdue } from "../lib/types";
 
 const STATUSES: TaskStatus[] = ["Todo", "In-Progress", "Complete"];
+
+// Matches the .task-row.removing opacity/transform transition duration in
+// globals.css — the row visually fades out before the parent's refetch
+// actually removes it from the list.
+const ARCHIVE_ANIMATION_MS = 250;
 
 export default function TaskRow({
   task,
@@ -11,6 +17,8 @@ export default function TaskRow({
   task: TaskWithOverdue;
   onChanged: () => void;
 }) {
+  const [removing, setRemoving] = useState(false);
+
   async function handleStatusChange(status: TaskStatus) {
     await fetch(`/api/tasks/${task.id}`, {
       method: "PUT",
@@ -21,12 +29,13 @@ export default function TaskRow({
   }
 
   async function handleArchive() {
+    setRemoving(true);
     await fetch(`/api/tasks/${task.id}`, { method: "PATCH" });
-    onChanged();
+    setTimeout(onChanged, ARCHIVE_ANIMATION_MS);
   }
 
   return (
-    <div className={`task-row${task.overdue ? " overdue" : ""}`}>
+    <div className={`task-row${task.overdue ? " overdue" : ""}${removing ? " removing" : ""}`}>
       <div className="task-main">
         <span className="task-title">
           {task.title}

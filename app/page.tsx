@@ -23,7 +23,10 @@ export default function HomePage() {
 
   return (
     <main>
-      <h1>Todo</h1>
+      <div className="page-header">
+        <h1>Todo</h1>
+        <span className="local-badge">local &amp; offline</span>
+      </div>
       <TaskForm onCreated={load} />
       <SortControls sortBy={sortBy} onChange={setSortBy} />
       <label style={{ display: "block", marginBottom: "1rem", fontSize: "0.85rem" }}>

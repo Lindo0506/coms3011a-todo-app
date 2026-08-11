@@ -1,51 +1,140 @@
+:root {
+  /* Palette — a study-desk/notebook feel: cool paper background, ink-green
+     text, a forest-teal primary (like fountain-pen ink), an ochre accent
+     for topic tags (like a highlighter tab), and a brick-red overdue flag
+     that reads as serious without being alarm-red. */
+  --bg: #f3f5f1;
+  --surface: #ffffff;
+  --ink: #1c2622;
+  --ink-soft: #5b6862;
+  --border: #dce2db;
+  --primary: #2f6f5e;
+  --primary-hover: #24594b;
+  --accent: #c08a2e;
+  --overdue: #b5432d;
+  --overdue-bg: #fbeeeb;
+  --radius: 10px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #1a1a1a;
-  color: #2c5282;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  background-image: radial-gradient(var(--border) 0.5px, transparent 0.5px);
+  background-size: 22px 22px;
+  color: var(--ink);
 }
 
 main {
   max-width: 760px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 2.5rem 1.25rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
 }
 
 h1 {
-  font-size: 1.5rem;
-  margin-bottom: 1.5rem;
+  font-family: "Sora", "Inter", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.local-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--primary);
+  background: rgba(47, 111, 94, 0.1);
+  border: 1px solid rgba(47, 111, 94, 0.25);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
 }
 
 form.task-form {
   display: grid;
-  gap: 0.5rem;
-  background: white;
-  padding: 1rem;
-  border-radius: 8px;
-  border: 1px solid #e2e2e4;
-  margin-bottom: 1.5rem;
+  gap: 0.6rem;
+  background: var(--surface);
+  padding: 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 1.75rem;
+  box-shadow: 0 1px 2px rgba(28, 38, 34, 0.04);
+  animation: popIn 0.3s ease both;
 }
 
 form.task-form input,
 form.task-form textarea {
-  padding: 0.5rem;
-  border: 1px solid #d0d0d3;
-  border-radius: 4px;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
   font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+form.task-form input:focus-visible,
+form.task-form textarea:focus-visible,
+.sort-controls button:focus-visible,
+.task-actions select:focus-visible,
+.task-actions button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 form.task-form button {
   justify-self: start;
-  padding: 0.5rem 1rem;
-  background: #1a1a1a;
+  padding: 0.55rem 1.1rem;
+  background: var(--primary);
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+form.task-form button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+form.task-form button:active {
+  transform: scale(0.97);
 }
 
 .sort-controls {
@@ -55,18 +144,21 @@ form.task-form button {
 }
 
 .sort-controls button {
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem 0.8rem;
   border-radius: 999px;
-  border: 1px solid #d0d0d3;
-  background: white;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-soft);
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  font-family: "JetBrains Mono", monospace;
+  transition: all 0.15s ease;
 }
 
 .sort-controls button.active {
-  background: #1a1a1a;
+  background: var(--primary);
   color: white;
-  border-color: #1a1a1a;
+  border-color: var(--primary);
 }
 
 .task-row {
@@ -74,21 +166,36 @@ form.task-form button {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  background: white;
-  border: 1px solid #e2e2e4;
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  margin-bottom: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.55rem;
+  animation: fadeInUp 0.3s ease both;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease,
+    opacity 0.25s ease;
+}
+
+.task-row:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(28, 38, 34, 0.06);
+}
+
+.task-row.removing {
+  opacity: 0;
+  transform: translateX(10px) scale(0.98);
+  pointer-events: none;
 }
 
 .task-row.overdue {
-  border-left: 4px solid #c0392b;
+  border-left: 4px solid var(--overdue);
+  background: var(--overdue-bg);
 }
 
 .task-main {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.2rem;
 }
 
 .task-title {
@@ -96,15 +203,18 @@ form.task-form button {
 }
 
 .task-meta {
-  font-size: 0.8rem;
-  color: #666;
+  font-size: 0.78rem;
+  font-family: "JetBrains Mono", monospace;
+  color: var(--ink-soft);
 }
 
 .overdue-badge {
-  color: #c0392b;
-  font-size: 0.75rem;
+  color: var(--overdue);
+  font-size: 0.7rem;
+  font-family: "JetBrains Mono", monospace;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
   margin-left: 0.5rem;
 }
 
@@ -116,21 +226,53 @@ form.task-form button {
 
 .task-actions select {
   padding: 0.3rem;
-  border-radius: 4px;
-  border: 1px solid #d0d0d3;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  transition: border-color 0.15s ease;
 }
 
 .task-actions button {
-  padding: 0.3rem 0.6rem;
-  border-radius: 4px;
-  border: 1px solid #d0d0d3;
-  background: #f2f2f3;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-soft);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  transition: all 0.15s ease, transform 0.1s ease;
+}
+
+.task-actions button:hover {
+  border-color: var(--overdue);
+  color: var(--overdue);
+  transform: translateY(-1px);
+}
+
+.task-actions button:active {
+  transform: scale(0.95);
 }
 
 .empty-state {
-  color: #888;
+  color: var(--ink-soft);
   font-style: italic;
   padding: 1rem 0;
+  animation: fadeInUp 0.3s ease both;
+}
+
+/* Used by the "no tasks yet" nudge message — ties its accent color into
+   the same palette as the overdue flag, instead of a hardcoded red. */
+.empty-state.notice {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--overdue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }
